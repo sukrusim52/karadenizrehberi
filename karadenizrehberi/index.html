@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Karadeniz Şehir Rehberi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+      --bg:   #f4f8f6;
+      --card: #ffffff;
+      --tx:   #17302b;
+      --mu:   #4d6760;
+      --pr:   #0f6b5c;
+      --pr2:  #0a4a40;
+      --ac:   #e8a317;
+      --bd:   #d6e3de;
+
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg:   #0e1a17;
+        --card: #16282c;
+        --tx:   #e6f1ed;
+        --mu:   #a3bdb5;
+        --pr:   #3fc2a8;
+        --pr2:  #0b3a33;
+        --bd:   #27413c;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg:   #0e1a17;
+      --card: #16282c;
+      --tx:   #e6f1ed;
+      --mu:   #a3bdb5;
+      --pr:   #3fc2a8;
+      --pr2:  #0b3a33;
+      --bd:   #27413c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      scroll-padding-top: 70px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font-family: Poppins, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--pr);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--ac);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+    }
+
+    .skip:focus {
+      left: 8px;
+      top: 8px;
+      background: #fff;
+      color: #000;
+      padding: 8px;
+      z-index: 99;
+    }
+
+    h1,
+    h2 {
+      color: var(--pr);
+      line-height: 1.25;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--pr2);
+      color: #fff;
+      box-shadow: 0 2px 10px #0003;
+    }
+
+    .nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--ac);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu > li {
+      position: relative;
+    }
+
+    .menu a,
+    .menu button {
+      display: block;
+      padding: 8px 11px;
+      color: #fff;
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu a:hover,
+    .menu button:hover {
+      background: #ffffff26;
+    }
+
+    .sub {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 100%;
+      min-width: 200px;
+      max-height: 70vh;
+      overflow-y: auto;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px #0004;
+    }
+
+    .sub a {
+      color: var(--tx);
+    }
+
+    .sub a:hover {
+      background: var(--bd);
+    }
+
+    .menu li:hover > .sub,
+    .menu li:focus-within > .sub {
+      display: block;
+    }
+
+    #burger {
+      display: none;
+      padding: 4px 12px;
+      background: #ffffff26;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      font-size: 1.3rem;
+    }
+
+    @media (max-width: 860px) {
+      #burger {
+        display: block;
+      }
+
+      .menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .menu.open {
+        display: flex;
+      }
+
+      .sub {
+        position: static;
+        display: block;
+        background: #ffffff14;
+        box-shadow: none;
+      }
+
+      .sub a {
+        color: #fff;
+      }
+    }
+
+    main {
+      max-width: 1150px;
+      min-height: 70vh;
+      margin: auto;
+      padding: 22px 16px;
+      animation: fadeIn 0.4s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .slider {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px #0003;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+
+    .slide.on {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .slide .em {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      font-size: 5rem;
+      opacity: 0.85;
+    }
+
+    .slide h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 2rem;
+    }
+
+    .slide p {
+      max-width: 560px;
+      margin: 4px 0;
+    }
+
+    .ph {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 30%, #000b);
+    }
+
+    .slide h2,
+    .slide p,
+    .slide b {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide .em {
+      z-index: 1;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 10px;
+      right: 16px;
+      z-index: 2;
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      background: none;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dots button.on {
+      background: var(--ac);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: block;
+      overflow: hidden;
+      background: var(--card);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px #0002;
+    }
+
+    .card .th {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      height: 120px;
+      font-size: 3rem;
+    }
+
+    .card .b {
+      padding: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 4px;
+    }
+
+    .price {
+      color: var(--ac);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 2px;
+      padding: 2px 10px;
+      background: var(--bd);
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    .news {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .news button {
+      width: 100%;
+      padding: 12px 16px;
+      text-align: left;
+      background: var(--card);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      font: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .news button:hover {
+      border-color: var(--pr);
+      transform: translateX(4px);
+    }
+
+    .news small {
+      display: block;
+      color: var(--mu);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--pr);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      filter: brightness(1.15);
+    }
+
+    :root[data-theme="dark"] .btn {
+      color: #06241e;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      height: 200px;
+      margin-bottom: 16px;
+      padding: 22px;
+      color: #fff;
+      border-radius: 16px;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box {
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi {
+      padding: 16px;
+      text-align: center;
+      background: var(--pr2);
+      color: #fff;
+      border-radius: 14px;
+    }
+
+    .kpi b {
+      display: block;
+      color: var(--ac);
+      font-size: 2rem;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      background: var(--bg);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .tbl {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td,
+    th {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--bd);
+    }
+
+    #modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 16px;
+      background: #000a;
+    }
+
+    #modal.on {
+      display: grid;
+    }
+
+    #modal .box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow: auto;
+    }
+
+    footer {
+      margin-top: 30px;
+      background: var(--pr2);
+      color: #dbeee8;
+    }
+
+    .ft {
+      max-width: 1150px;
+      margin: auto;
+      padding: 26px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .ft a {
+      color: var(--ac);
+    }
+
+    .ft h4 {
+      margin: 0 0 6px;
+      color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip" href="#app">İçeriğe geç</a>
+
+  <header>
+    <div class="nav">
+      <a class="logo" href="#home">🌊 Karadeniz<span>Rehberi</span></a>
+      <button id="burger" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
+      <ul class="menu" id="menu"></ul>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="box" id="mb"></div>
+  </div>
+
+  <footer>
+    <div class="ft">
+      <div>
+        <h4>Karadeniz Rehberi</h4>
+        <p>Karadeniz’in yaylalarını, kıyı kentlerini ve lezzetlerini tek yerde toplayan bağımsız şehir rehberi.</p>
+      </div>
+
+      <div>
+        <h4>İletişim</h4>
+        <p>
+          📍  Kabaoğlu Mah., Prof. Dr. Baki Komşuoğlu Bulvarı No:518, İzmit / Kocaeli <br>
+          📞 +90 545 950 56 32<br>
+          ✉️ <a href="mailto:sukrusim52@gmail.com">sukrusim52@gmail.com</a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Sosyal Medya</h4>
+        <p>
+          <a href="https://www.instagram.com/sukru_sim_52" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+          <a href="https://x.com/sukru_sim" target="_blank" rel="noopener noreferrer">X</a> ·
+          <a href="https://www.youtube.com/@sukrusim52" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Tasarım</h4>
+        <p>
+          Şükrü Sim<br>
+          No: 241307042<br>
+          Kocaeli Üniversitesi - Bilişim Sistemleri Mühendisliği
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <script>
+
+    const places = [
+      {
+        id: 'trabzon', n: 'Trabzon', e: '⛪', g: '#0f6b5c,#1f9e8a', t: 'Tarih & Kültür', p: '1.850 ₺',
+        d: 'Sümela Manastırı, Uzungöl ve Ayasofya ile Karadeniz’in kültür başkenti. Akçaabat köftesi ve hamsi pilavı mutlaka denenmeli.',
+        f: ['Sümela Manastırı turu', 'Uzungöl günübirlik gezi', 'Ayasofya Müzesi', 'Yerel gastronomi rotası']
+      },
+      {
+        id: 'rize', n: 'Rize', e: '🍃', g: '#2e7d32,#7cb342', t: 'Doğa & Çay', p: '1.600 ₺',
+        d: 'Çay bahçeleri, Ayder Yaylası ve Fırtına Deresi’nde zip-line ile rafting. Taş köprüler ve şelaleler Rize’yi eşsiz kılar.',
+        f: ['Ayder Yaylası konaklaması', 'Zil Kale ziyareti', 'Çay fabrikası turu', 'Fırtına Deresi rafting']
+      },
+      {
+        id: 'samsun', n: 'Samsun', e: '⚓', g: '#1565c0,#42a5f5', t: 'Kıyı & Tarih', p: '1.200 ₺',
+        d: 'Cumhuriyet’in başladığı şehir. Bandırma Vapuru Müzesi, Amisos Tepesi ve uzun sahil şeridi.',
+        f: ['Bandırma Vapuru Müzesi', 'Amisos Tepesi manzarası', 'Sahil bisiklet yolu', 'Kızılırmak Deltası kuş gözlemi']
+      },
+      {
+        id: 'artvin', n: 'Artvin', e: '🏔️', g: '#4e342e,#8d6e63', t: 'Yayla & Macera', p: '1.750 ₺',
+        d: 'Karagöl, Macahel ve Yusufeli Barajı çevresi. Kuş gözlemi, trekking ve rafting tutkunlarının adresi.',
+        f: ['Borçka Karagöl', 'Macahel vadisi', 'Kaçkar trekking', 'Yusufeli manzara turu']
+      },
+      {
+        id: 'sinop', n: 'Sinop', e: '🏰', g: '#6a1b9a,#ab47bc', t: 'Tarih & Deniz', p: '1.400 ₺',
+        d: 'Türkiye’nin en kuzey ucu İnceburun, tarihi Sinop Kalesi ve Hamsilos Fiyordu ile huzurlu bir kaçamak.',
+        f: ['Hamsilos Koyu', 'Sinop Cezaevi Müzesi', 'İnceburun feneri', 'Tarihi kale surları']
+      },
+      {
+        id: 'giresun', n: 'Giresun', e: '🌰', g: '#558b2f,#aed581', t: 'Doğa & Lezzet', p: '1.300 ₺',
+        d: 'Fındığın başkenti. Giresun Adası, Kümbet Yaylası ve Karagöl ile deniz ve yayla bir arada.',
+        f: ['Giresun Adası teknesi', 'Kümbet Yaylası', 'Fındık bahçesi turu', 'Aksu Festivali']
+      },
+      {
+        id: 'gumushane', n: 'Gümüşhane', e: '⛰️', g: '#546e7a,#90a4ae', t: 'Doğa & Tarih', p: '1.150 ₺',
+        d: 'Karaca Mağarası, Tomara Şelalesi ve Santa Harabeleri ile sakin ve zengin bir iç Karadeniz durağı.',
+        f: ['Karaca Mağarası', 'Tomara Şelalesi', 'Santa Harabeleri', 'Pestil ve köme tadımı']
+      },
+      {
+        id: 'bayburt', n: 'Bayburt', e: '🏯', g: '#8d6e63,#d7ccc8', t: 'Tarih & Kültür', p: '1.000 ₺',
+        d: 'Bayburt Kalesi, Baksı Müzesi ve Kop Dağı ile Türkiye’nin en az bilinen kültür rotalarından biri.',
+        f: ['Bayburt Kalesi', 'Baksı Müzesi', 'Kop Dağı manzarası', 'Taş bebek yerel el sanatı']
+      },
+      {
+        id: 'ordu', n: 'Ordu', e: '🚠', g: '#00838f,#4dd0e1', t: 'Manzara & Yayla', p: '1.250 ₺',
+        d: 'Boztepe teleferiği, Perşembe Yaylası ve Yason Burnu ile panoramik Karadeniz manzarası.',
+        f: ['Boztepe teleferik', 'Perşembe Yaylası', 'Yason Burnu', 'Fındık ve bal tadımı']
+      },
+      {
+        id: 'kastamonu', n: 'Kastamonu', e: '🌳', g: '#2e5e3e,#66bb6a', t: 'Doğa & Tarih', p: '1.450 ₺',
+        d: 'Küre Dağları Milli Parkı, İnebolu evleri ve Ilgarini Mağarası ile ormanlık bir rota.',
+        f: ['Valla Kanyonu', 'İnebolu tarihi evleri', 'Ilgarini Mağarası', 'Pastırma ve etli ekmek']
+      },
+      {
+        id: 'bartin', n: 'Bartın', e: '🏖️', g: '#0277bd,#81d4fa', t: 'Kıyı & Doğa', p: '1.100 ₺',
+        d: 'Amasra’nın tarihi limanı, Kapısuyu Plajı ve Ulupınar Şelalesi ile sakin bir kıyı kenti.',
+        f: ['Amasra Kalesi', 'Kapısuyu Plajı', 'Ulupınar Şelalesi', 'Deniz ürünleri']
+      },
+      {
+        id: 'zonguldak', n: 'Zonguldak', e: '⛏️', g: '#37474f,#78909c', t: 'Sanayi & Doğa', p: '1.050 ₺',
+        d: 'Maden Müzesi, Gökgöl Mağarası ve Kozlu sahilleri ile kömür tarihini doğayla buluşturan rota.',
+        f: ['Maden Müzesi', 'Gökgöl Mağarası', 'Kapuz Plajı', 'Uzun Mehmet anıtı']
+      },
+      {
+        id: 'karabuk', n: 'Karabük', e: '🏘️', g: '#6d4c41,#bcaaa4', t: 'Kültür & Doğa', p: '1.200 ₺',
+        d: 'UNESCO listesindeki Safranbolu evleri, Yenice Ormanları ve Tokatlı Kanyonu ile tarih nefes alıyor.',
+        f: ['Safranbolu çarşı turu', 'Tokatlı Kanyonu', 'Yenice Ormanları', 'Safranbolu lokumu']
+      },
+      {
+        id: 'bolu', n: 'Bolu', e: '🍂', g: '#bf360c,#ff8a65', t: 'Doğa & Kış', p: '1.500 ₺',
+        d: 'Abant Gölü, Yedigöller ve Kartalkaya ile dört mevsim yaşanan, İstanbul’a yakın doğa kaçamağı.',
+        f: ['Abant Gölü turu', 'Yedigöller Milli Parkı', 'Kartalkaya kayak', 'Mengen yemekleri']
+      },
+      {
+        id: 'duzce', n: 'Düzce', e: '🌊', g: '#00695c,#26a69a', t: 'Kıyı & Şelale', p: '1.000 ₺',
+        d: 'Akçakoca sahilleri, Güzeldere Şelalesi ve Efteni Gölü ile deniz-doğa kombinasyonu.',
+        f: ['Akçakoca sahili', 'Güzeldere Şelalesi', 'Efteni Gölü kuş gözlemi', 'Cumayeri çevre turu']
+      },
+      {
+        id: 'amasya', n: 'Amasya', e: '🕌', g: '#ad1457,#f06292', t: 'Tarih & Kültür', p: '1.350 ₺',
+        d: 'Yeşilırmak kıyısındaki Kral Kaya Mezarları, Yalıboyu evleri ve Harşena Kalesi ile açık hava müzesi.',
+        f: ['Kral Kaya Mezarları', 'Yalıboyu evleri', 'Harşena Kalesi', 'Amasya elması']
+      },
+      {
+        id: 'corum', n: 'Çorum', e: '🏛️', g: '#795548,#ffcc80', t: 'Tarih & Lezzet', p: '1.100 ₺',
+        d: 'Hitit başkenti Hattuşa, Alacahöyük ve leblebi ile Anadolu’nun kadim uygarlıklarına yolculuk.',
+        f: ['Hattuşa Antik Kenti', 'Alacahöyük', 'Yazılıkaya', 'Leblebi tadımı']
+      },
+      {
+        id: 'tokat', n: 'Tokat', e: '🍇', g: '#6a1b9a,#ce93d8', t: 'Kültür & Doğa', p: '1.150 ₺',
+        d: 'Ballıca Mağarası, Sulusaray ve tarihi hanlarıyla Karadeniz–İç Anadolu geçişinin merkezi.',
+        f: ['Ballıca Mağarası', 'Sulusaray antik kenti', 'Tokat Kebabı', 'Yazmacılık atölyesi']
+      }
+    ];
+
+    const units = {
+      guide:  ['🧭', 'Rehberlik Birimi', 'Lisanslı yerel rehberlerimiz rota planlama, çeviri ve saha desteği verir.'],
+      stay:   ['🛏️', 'Konaklama Birimi', 'Yayla evleri, butik oteller ve pansiyonlar için güvenilir rezervasyon desteği.'],
+      events: ['🎪', 'Etkinlik Birimi', 'Kafkasör, Kemençe ve Hamsi festivalleri gibi etkinliklerin takvimi ve biletleri.']
+    };
+
+    const news = [
+      { id: 1, d: '2026-12-01', t: 'Kış Yaylası Turları Başladı',
+        c: 'Ayder ve Uzungöl için kış turu kayıtları açıldı. Erken rezervasyonda %15 indirim.',
+        f: ['kis-turlari.pdf'] },
+      { id: 2, d: '2026-11-20', t: 'Hamsi Festivali Programı',
+        c: 'Giresun ve Trabzon’da düzenlenecek festival programı yayında.',
+        f: ['program.docx', 'afis.jpg'] },
+      { id: 3, d: '2026-11-05', t: 'Yeni Rehber Kadromuz',
+        c: 'Artvin ve Rize bölgesi için 12 yeni lisanslı rehber ekibimize katıldı.',
+        f: [] },
+      { id: 4, d: '2026-10-18', t: 'Karadeniz Sahil Yolu Bakım Duyurusu',
+        c: 'Samsun–Sinop hattında yol çalışmaları nedeniyle alternatif rota önerilmektedir.',
+        f: ['alternatif-rota.pdf'] },
+      { id: 5, d: '2026-09-30', t: 'Sonbahar Fotoğraf Yarışması',
+        c: 'Karadeniz doğasını yansıtan fotoğraflarınızı gönderin, ödüller kazanın.',
+        f: ['sartname.docx'] },
+      { id: 6, d: '2026-09-10', t: 'Mobil Uygulama Çok Yakında',
+        c: 'Offline harita ve rota kaydı özelliklerine sahip mobil uygulamamız hazırlanıyor.',
+        f: [] }
+    ];
+
+    const $ = selector => document.querySelector(selector);
+
+    const gradient = place => `linear-gradient(135deg, ${place.g})`;
+
+    const photo = place =>
+      `<img class="ph" src="img/${place.id}.jpg" alt="${place.n} fotoğrafı" loading="lazy" onerror="this.remove()">`;
+
+    const listItems = items => items.map(item => `<li>${item}</li>`).join('');
+
+    const sortedNews = () => [...news].sort((a, b) => b.d.localeCompare(a.d));
+
+    const newsList = items => `
+      <ul class="news">
+        ${items.map(n => `
+          <li>
+            <button data-n="${n.id}">
+              <b>${n.t}</b>
+              <small>${n.d.split('-').reverse().join('.')} · ${n.f.length} ek</small>
+            </button>
+          </li>`).join('')}
+      </ul>`;
+
+    function page(title, emoji, html) {
+      $('#app').innerHTML = `
+        <div class="hero" style="background: linear-gradient(135deg, #0a4a40, #1f9e8a)">
+          ${emoji} ${title}
+        </div>
+        ${html}`;
+    }
+
+    function buildMenu() {
+      const cityLinks = places
+        .map(p => `<li><a href="#place-${p.id}">${p.n}</a></li>`)
+        .join('');
+
+      const unitLinks = Object.entries(units)
+        .map(([key, u]) => `<li><a href="#unit-${key}">${u[0]} ${u[1]}</a></li>`)
+        .join('');
+
+      $('#menu').innerHTML = `
+        <li><a href="#home">Anasayfa</a></li>
+        <li><a href="#about">Hakkımızda</a></li>
+        <li><a href="#mission">Misyon-Vizyon</a></li>
+        <li>
+          <button aria-haspopup="true">Ürünlerimiz ▾</button>
+          <ul class="sub">${cityLinks}</ul>
+        </li>
+        <li>
+          <button aria-haspopup="true">Birimlerimiz ▾</button>
+          <ul class="sub">${unitLinks}</ul>
+        </li>
+        <li><a href="#news">Duyurular</a></li>
+        <li><a href="#stats">Rakamlarla</a></li>
+        <li><a href="#contact">İletişim</a></li>
+        <li><a href="#admin">Yönetim</a></li>
+        <li><button id="themeBtn" aria-label="Tema değiştir">🌓</button></li>`;
+
+      $('#themeBtn').onclick = () => {
+        const root = document.documentElement;
+        const isDark = root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = isDark ? 'light' : 'dark';
+      };
+    }
+
+    $('#burger').onclick = event => {
+      const menu = $('#menu');
+      menu.classList.toggle('open');
+      event.target.setAttribute('aria-expanded', menu.classList.contains('open'));
+    };
+
+    let sliderTimer;
+    let charts = [];
+
+    const pages = {
+
+      home() {
+        const slides = places.slice(0, 4);
+
+        $('#app').innerHTML = `
+          <div class="slider" aria-roledescription="carousel">
+            ${slides.map((p, i) => `
+              <a class="slide${i ? '' : ' on'}" href="#place-${p.id}" style="background: ${gradient(p)}">
+                ${photo(p)}
+                <h2>${p.n}</h2>
+                <p>${p.d.slice(0, 95)}…</p>
+                <b>Detayları gör →</b>
+              </a>`).join('')}
+            <div class="dots">
+              ${slides.map((_, i) => `
+                <button aria-label="Slayt ${i + 1}" class="${i ? '' : 'on'}" data-i="${i}"></button>`).join('')}
+            </div>
+          </div>
+
+          <h2>Keşfedilecek Şehirler</h2>
+          <div class="grid">
+            ${places.map(p => `
+              <a class="card" href="#place-${p.id}">
+                <div class="th" style="background: ${gradient(p)}">${photo(p)}</div>
+                <div class="b">
+                  <h3>${p.n}</h3>
+                  <span class="tag">${p.t}</span>
+                </div>
+              </a>`).join('')}
+          </div>
+
+          <h2>Duyurular & Kampanyalar</h2>
+          ${newsList(sortedNews().slice(0, 5))}
+          <p><a class="btn" href="#news">Daha Fazla</a></p>`;
+
+        let current = 0;
+        const slideEls = [...document.querySelectorAll('.slide')];
+        const dotEls = [...document.querySelectorAll('.dots button')];
+
+        const showSlide = n => {
+          current = n;
+          slideEls.forEach((el, k) => el.classList.toggle('on', k === current));
+          dotEls.forEach((el, k) => el.classList.toggle('on', k === current));
+        };
+
+        dotEls.forEach(btn => btn.onclick = () => showSlide(Number(btn.dataset.i)));
+        sliderTimer = setInterval(() => showSlide((current + 1) % slideEls.length), 4000);
+      },
+
+      about() {
+        page('Hakkımızda', '🌲', `
+          <p>Karadeniz Rehberi, Karadeniz Bölgesi’ndeki 18 ilin tamamını tek çatı altında buluşturan bağımsız bir dijital şehir rehberidir. Doğu Karadeniz’in yaylalarından Batı Karadeniz’in ormanlarına, sahil kasabalarından İç Karadeniz’in tarihi kentlerine kadar her il için öne çıkan gezi noktalarını tanıtırız.</p>
+          <p>Amacımız, gezginlerin bölgeyi tanıyarak rotasını kolayca planlayabilmesidir. Her şehir sayfasında ilin tarihini, doğal güzelliklerini ve mutlaka görülmesi gereken yerleri bulabilir; güncel duyuruları ve bölgeye ait rakamları da bu sitede takip edebilirsiniz.</p>`);
+      },
+
+      mission() {
+        page('Misyon & Vizyon', '🎯', `
+          <h2>Misyonumuz</h2>
+          <p>Karadeniz’in doğal ve kültürel mirasını sürdürülebilir turizmle tanıtmak, ziyaretçilere güvenilir bilgi sağlamak.</p>
+          <h2>Vizyonumuz</h2>
+          <p>Bölgenin en çok başvurulan, erişilebilir ve güncel şehir rehberi olmak.</p>`);
+      },
+
+      news() {
+        page('Tüm Duyurular', '📢', `
+          <p>Duyurular en yeniden en eskiye sıralıdır.</p>
+          ${newsList(sortedNews())}`);
+      },
+
+      contact() {
+        page('İletişim', '✉️', `
+          <div class="two">
+
+            <div class="box">
+              <h2>Şikayet ve Öneri Formu</h2>
+              <form id="contactForm">
+                <label for="ad">Ad Soyad</label>
+                <input id="ad" required>
+
+                <label for="bs">Başlık</label>
+                <input id="bs" required>
+
+                <label for="ic">İçerik</label>
+                <textarea id="ic" rows="5" required></textarea>
+
+                <p><button class="btn" type="submit">Gönder</button></p>
+              </form>
+            </div>
+
+            <div class="box">
+              <h2>Konum</h2>
+              <iframe title="Google Harita" loading="lazy"
+                      style="width: 100%; height: 260px; border: 0; border-radius: 10px"
+                      src="https://www.google.com/maps?q=Kabao%C4%9Flu+Mah.+Prof.+Dr.+Baki+Kom%C5%9Fuo%C4%9Flu+Bulvar%C4%B1+No%3A518+%C4%B0zmit+Kocaeli&output=embed"></iframe>
+              <p>📍 Kabaoğlu Mah., Prof. Dr. Baki Komşuoğlu Bulvarı No:518, İzmit / Kocaeli<br>📞 +90 545 950 56 32</p>
+            </div>
+
+          </div>`);
+
+        $('#contactForm').onsubmit = event => {
+          event.preventDefault();
+          const subject = encodeURIComponent($('#bs').value);
+          const body = encodeURIComponent($('#ad').value + '\n\n' + $('#ic').value);
+          location.href = `mailto:sukrusim52@gmail.com?subject=${subject}&body=${body}`;
+        };
+      },
+
+      stats() {
+        page('Karadeniz Rakamlarla', '📊', `
+          <div class="kpis">
+            <div class="kpi"><b data-c="18">0</b>İl</div>
+            <div class="kpi"><b data-c="${places.length * 40}">0</b>Gezi Noktası</div>
+            <div class="kpi"><b data-c="12400">0</b>Yıllık Ziyaretçi</div>
+            <div class="kpi"><b data-c="58">0</b>Lisanslı Rehber</div>
+          </div>
+
+          <div class="charts">
+            <div class="box" style="grid-column: 1 / -1; height: 560px"><canvas id="c1"></canvas></div>
+            <div class="box"><canvas id="c2"></canvas></div>
+            <div class="box"><canvas id="c3"></canvas></div>
+          </div>
+          `);
+
+        document.querySelectorAll('[data-c]').forEach(el => {
+          const target = Number(el.dataset.c);
+          let value = 0;
+          const counter = setInterval(() => {
+            value = Math.min(target, value + Math.ceil(target / 40));
+            el.textContent = value.toLocaleString('tr');
+            if (value >= target) clearInterval(counter);
+          }, 30);
+        });
+
+        const colors = ['#0f6b5c', '#e8a317', '#1565c0', '#8d6e63', '#ab47bc', '#7cb342'];
+        Chart.defaults.color = getComputedStyle(document.body).color;
+
+        const visitors = [420, 310, 380, 150, 190, 170, 60, 40, 210, 140, 120, 160, 230, 350, 180, 200, 130, 145];
+
+        charts = [
+
+          new Chart($('#c1'), {
+            type: 'bar',
+            data: {
+              labels: places.map(p => p.n),
+              datasets: [{
+                label: 'Ziyaretçi (bin)',
+                data: places.map((p, i) => visitors[i] || 50),
+                backgroundColor: places.map((p, i) => colors[i % 6])
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Şehirlere Göre Ziyaretçi (bin kişi)' }
+              }
+            }
+          }),
+
+          new Chart($('#c2'), {
+            type: 'doughnut',
+            data: {
+              labels: ['Doğa', 'Kültür', 'Gastronomi', 'Macera'],
+              datasets: [{ data: [40, 25, 20, 15], backgroundColor: colors }]
+            },
+            options: {
+              plugins: { title: { display: true, text: 'İlgi Alanları (%)' } }
+            }
+          }),
+
+          new Chart($('#c3'), {
+            type: 'line',
+            data: {
+              labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
+              datasets: [{
+                label: 'Aylık Ziyaret (bin)',
+                data: [20, 22, 35, 60, 90, 140, 190, 210, 130, 70, 40, 28],
+                borderColor: '#e8a317',
+                tension: 0.4,
+                fill: false
+              }]
+            },
+            options: {
+              plugins: { title: { display: true, text: 'Mevsimsel Yoğunluk' } }
+            }
+          })
+        ];
+      },
+
+      admin() {
+        page('Yönetim Paneli', '🛠️', `
+          <div class="two">
+            <div class="box">
+              <h2>Duyuru Ekle</h2>
+              <form id="newsForm">
+                <label for="at">Başlık</label>
+                <input id="at" required>
+
+                <label for="ac">İçerik</label>
+                <textarea id="ac" rows="4" required></textarea>
+
+                <label for="afl">Dosyalar (PDF, Word, resim)</label>
+                <input id="afl" type="file" multiple accept=".pdf,.doc,.docx,image/*">
+
+                <p><button class="btn">Kaydet</button></p>
+              </form>
+            </div>
+
+            <div class="box">
+              <h2>Şehir Ekle</h2>
+              <form id="placeForm">
+                <label for="pn">Şehir</label>
+                <input id="pn" required>
+
+                <label for="pp">Ücret</label>
+                <input id="pp" value="1.000 ₺">
+
+                <label for="pd">Açıklama</label>
+                <textarea id="pd" rows="4" required></textarea>
+
+                <p><button class="btn">Kaydet</button></p>
+              </form>
+            </div>
+
+          </div>
+
+          <h2>Mevcut Duyurular</h2>
+          <div class="box tbl">
+            <table>
+              <tr><th>Tarih</th><th>Başlık</th><th>Ek</th></tr>
+              ${sortedNews().map(n => `
+                <tr><td>${n.d}</td><td>${n.t}</td><td>${n.f.length}</td></tr>`).join('')}
+            </table>
+          </div>`);
+
+        $('#newsForm').onsubmit = event => {
+          event.preventDefault();
+          news.push({
+            id: Date.now(),
+            d: new Date().toISOString().slice(0, 10),
+            t: $('#at').value,
+            c: $('#ac').value,
+            f: [...$('#afl').files].map(file => file.name)
+          });
+          pages.admin();
+        };
+
+        $('#placeForm').onsubmit = event => {
+          event.preventDefault();
+          places.push({
+            id: 'yeni' + Date.now(),
+            n: $('#pn').value,
+            e: '📍',
+            g: '#37474f,#78909c',
+            t: 'Yeni',
+            p: $('#pp').value,
+            d: $('#pd').value,
+            f: ['Detaylar yakında']
+          });
+          buildMenu();
+          pages.admin();
+        };
+      }
+    };
+
+
+    function route() {
+      clearInterval(sliderTimer);
+      charts.forEach(chart => chart.destroy());
+      charts = [];
+
+      const hash = location.hash.slice(1) || 'home';
+
+      if (hash.startsWith('place-')) {
+        const p = places.find(x => 'place-' + x.id === hash);
+        if (p) {
+          page(p.n, '', `
+            <div class="two">
+              <div class="box">
+                <span class="tag">${p.t}</span>
+                <p>${p.d}</p>
+                <h2>Öne Çıkan Yerler</h2>
+                <ul>${listItems(p.f)}</ul>
+              </div>
+              <div class="box">
+                <div style="position: relative; overflow: hidden; height: 220px; display: grid; place-items: center; font-size: 4rem; border-radius: 12px; background: ${gradient(p)}">${photo(p)}</div>
+                <p>Kişi başı başlangıç ücreti</p>
+                <div class="price">${p.p}</div>
+                <p><small>${p.f.length} öne çıkan gezi noktası içerir.</small></p>
+                <a class="btn" href="#contact">Bilgi Al</a>
+              </div>
+            </div>`);
+        }
+
+      } else if (hash.startsWith('unit-')) {
+        const u = units[hash.slice(5)];
+        if (u) {
+          page(u[1], u[0], `
+            <div class="box">
+              <p>${u[2]}</p>
+              <a class="btn" href="#contact">Birimle İletişime Geç</a>
+            </div>`);
+        }
+
+      } else {
+        (pages[hash] || pages.home)();
+      }
+
+      scrollTo(0, 0);
+      $('#menu').classList.remove('open');
+    }
+
+    document.addEventListener('click', event => {
+      const btn = event.target.closest('[data-n]');
+      if (!btn) return;
+
+      const n = news.find(item => item.id == btn.dataset.n);
+
+      $('#mb').innerHTML = `
+        <h2 id="mt">${n.t}</h2>
+        <small>${n.d}</small>
+        <p>${n.c}</p>
+        ${n.f.length ? '<b>Ekler:</b><ul>' + listItems(n.f.map(name => '📎 ' + name)) + '</ul>' : ''}
+        <button class="btn" id="modalClose">Kapat</button>`;
+
+      $('#modal').classList.add('on');
+      $('#modalClose').focus();
+      $('#modalClose').onclick = () => $('#modal').classList.remove('on');
+    });
+
+    $('#modal').onclick = event => {
+      if (event.target.id === 'modal') event.target.classList.remove('on');
+    };
+
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape') $('#modal').classList.remove('on');
+    });
+
+    addEventListener('hashchange', route);
+    buildMenu();
+    route();
+  </script>
+</body>
+
+</html>
